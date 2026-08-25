@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TypeMaster Pro - Plataforma web interactiva de mecanografía de alto rendimiento con lecciones guiadas, campaña de niveles gamificada y test de velocidad en tiempo real para teclado español e inglés.">
+    <meta name="keywords" content="mecanografía, typing test, speed test, aprender mecanografía, teclado qwerty, WPM, precisión teclado, gamificación">
+    <meta name="author" content="TypeMaster Pro Team">
+    <title>TypeMaster Pro | Plataforma Web de Mecanografía Interactiva</title>
+
+    <!-- Google Fonts Preconnect & Stylesheet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="typemaster-app">
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="typemaster-skip-link">Saltar al contenido principal</a>
+
+    <!-- Application Wrapper -->
+    <div class="typemaster-root" id="app-root">
+
+        <!-- ========================================== -->
+        <!-- 1. HEADER & CONTROL GLOBAL DE CONFIGURACIÓN -->
+        <!-- ========================================== -->
+        <header class="typemaster-header" role="banner">
+            <div class="typemaster-header__inner">
+                <!-- Logo & Brand Branding -->
+                <div class="typemaster-header__brand">
+                    <div class="typemaster-header__logo-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                            <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"></path>
+                        </svg>
+                    </div>
+                    <div class="typemaster-header__titles">
+                        <h1 class="typemaster-header__title">TypeMaster<span class="typemaster-header__title-accent">PRO</span></h1>
+                        <span class="typemaster-header__tagline" id="header-tagline">Mecanografía Interactiva de Alto Rendimiento</span>
+                    </div>
+                </div>
+
+                <!-- Global Stats Quick HUD -->
+                <div class="typemaster-header__hud" aria-label="Estadísticas globales rápidas">
+                    <div class="typemaster-stat-badge" title="Récord histórico de palabras por minuto">
+                        <span class="typemaster-stat-badge__icon" aria-hidden="true">⚡</span>
+                        <div class="typemaster-stat-badge__meta">
+                            <span class="typemaster-stat-badge__label" id="label-best-wpm">Récord WPM</span>
+                            <strong class="typemaster-stat-badge__value" id="hud-best-wpm">0</strong>
+                        </div>
+                    </div>
+                    <div class="typemaster-stat-badge" title="Nivel alcanzado en la campaña">
+                        <span class="typemaster-stat-badge__icon" aria-hidden="true">🏆</span>
+                        <div class="typemaster-stat-badge__meta">
+                            <span class="typemaster-stat-badge__label" id="label-curr-level">Nivel Actual</span>
+                            <strong class="typemaster-stat-badge__value" id="hud-current-level">1 / 15</strong>
+                        </div>
+                    </div>
+                    <div class="typemaster-stat-badge" title="Precisión promedio histórica">
+                        <span class="typemaster-stat-badge__icon" aria-hidden="true">🎯</span>
+                        <div class="typemaster-stat-badge__meta">
+                            <span class="typemaster-stat-badge__label" id="label-avg-acc">Precisión Media</span>
+                            <strong class="typemaster-stat-badge__value" id="hud-avg-acc">100%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Global Settings Controls -->
+                <div class="typemaster-header__controls">
+                    <!-- Language Selector -->
+                    <div class="typemaster-control-group">
+                        <label for="global-lang-select" class="typemaster-control-group__label" id="label-language">Idioma:</label>
+                        <select id="global-lang-select" class="typemaster-select" aria-label="Seleccionar idioma de la plataforma">
+                            <option value="es" selected>🇪🇸 Español</option>
+                            <option value="en">🇺🇸 English</option>
+                        </select>
+                    </div>
+
+                    <!-- Keyboard Layout Switcher -->
+                    <div class="typemaster-control-group">
+                        <label for="global-layout-select" class="typemaster-control-group__label" id="label-layout">Layout:</label>
+                        <select id="global-layout-select" class="typemaster-select" aria-label="Seleccionar distribución del teclado virtual">
+                            <option value="es" selected>QWERTY (ES)</option>
+                            <option value="us">QWERTY (US)</option>
+                        </select>
+                    </div>
+
+                    <!-- Audio Feedback Toggle Button -->
+                    <button type="button" id="btn-sound-toggle" class="typemaster-btn-icon" aria-label="Activar o desactivar sonido de escritura" title="Sonido activado (Click para silenciar)">
+                        <svg class="typemaster-icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                        </svg>
+                        <svg class="typemaster-icon-sound-off typemaster-hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                    </button>
+
+                    <!-- Reset / Settings Modal Trigger -->
+                    <button type="button" id="btn-open-settings" class="typemaster-btn-icon" aria-label="Configuración y atajos de teclado" title="Opciones y Ayuda">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Global Navigation Modes (Tabs) -->
+            <nav class="typemaster-nav" role="navigation" aria-label="Modos principales de mecanografía">
+                <div class="typemaster-nav__container">
+                    <ul class="typemaster-nav__list" role="tablist">
+                        <li class="typemaster-nav__item" role="presentation">
+                            <button type="button" class="typemaster-nav__tab typemaster-nav__tab--active" id="tab-learning" role="tab" aria-selected="true" aria-controls="panel-learning" tabindex="0">
+                                <span class="typemaster-nav__tab-icon" aria-hidden="true">📖</span>
+                                <span class="typemaster-nav__tab-text" id="tab-text-learning">Modo Aprendizaje</span>
+                                <span class="typemaster-badge typemaster-badge--subtle" id="tab-badge-learning">Guía Dedos</span>
+                            </button>
+                        </li>
+                        <li class="typemaster-nav__item" role="presentation">
+                            <button type="button" class="typemaster-nav__tab" id="tab-levels" role="tab" aria-selected="false" aria-controls="panel-levels" tabindex="-1">
+                                <span class="typemaster-nav__tab-icon" aria-hidden="true">⚔️</span>
+                                <span class="typemaster-nav__tab-text" id="tab-text-levels">Campaña de Niveles</span>
+                                <span class="typemaster-badge typemaster-badge--highlight" id="tab-badge-levels">15 Niveles</span>
+                            </button>
+                        </li>
+                        <li class="typemaster-nav__item" role="presentation">
+                            <button type="button" class="typemaster-nav__tab" id="tab-speedtest" role="tab" aria-selected="false" aria-controls="panel-speedtest" tabindex="-1">
+                                <span class="typemaster-nav__tab-icon" aria-hidden="true">⚡</span>
+                                <span class="typemaster-nav__tab-text" id="tab-text-speedtest">Test de Velocidad</span>
+                                <span class="typemaster-badge typemaster-badge--primary" id="tab-badge-speedtest">En Vivo</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <!-- ========================================== -->
+        <!-- 2. CONTENIDO PRINCIPAL (MAIN WORKSPACE)    -->
+        <!-- ========================================== -->
+        <main class="typemaster-main" id="main-content" role="main">
+
+            <!-- ========================================== -->
+            <!-- MÓDULO 1: MODO APRENDIZAJE (GUÍA PASO A PASO) -->
+            <!-- ========================================== -->
+            <section class="typemaster-panel typemaster-panel--active" id="panel-learning" role="tabpanel" aria-labelledby="tab-learning">
+                
+                <!-- Sub-bar con selector de lecciones y progreso -->
+                <div class="typemaster-panel-header">
+                    <div class="typemaster-panel-header__info">
+                        <h2 class="typemaster-panel-header__title" id="learning-title">Guía de Mecanografía Táctil</h2>
+                        <p class="typemaster-panel-header__desc" id="learning-desc">Domina la posición base de los dedos en la fila guía antes de avanzar a frases complejas.</p>
+                    </div>
+
+                    <!-- Lesson Category Selector -->
+                    <div class="typemaster-lesson-picker">
+                        <label for="learning-lesson-select" class="typemaster-label" id="learning-lesson-label">Lección:</label>
+                        <select id="learning-lesson-select" class="typemaster-select typemaster-select--large" aria-label="Seleccionar lección de aprendizaje">
+                            <!-- Injected dynamically via JS with real exercises -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Learning Progress Bar -->
+                <div class="typemaster-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="learning-progressbar-wrap">
+                    <div class="typemaster-progress__bar" id="learning-progressbar" style="width: 0%;"></div>
+                    <span class="typemaster-progress__text" id="learning-progress-text">Progreso: 0%</span>
+                </div>
+
+                <!-- Guidance HUD: Target Finger, Next Key, Accuracy -->
+                <div class="typemaster-guidance-hud">
+                    <div class="typemaster-guidance-card">
+                        <span class="typemaster-guidance-card__title" id="guide-target-label">Tecla Siguiente:</span>
+                        <div class="typemaster-guidance-card__key" id="learning-target-key">F</div>
+                    </div>
+                    <div class="typemaster-guidance-card typemaster-guidance-card--finger">
+                        <span class="typemaster-guidance-card__title" id="guide-finger-label">Dedo Recomendado:</span>
+                        <div class="typemaster-guidance-card__finger-badge" id="learning-target-finger">
+                            <span class="typemaster-finger-dot typemaster-finger-dot--l-index"></span>
+                            <span id="learning-finger-name">Índice Izquierdo</span>
+                        </div>
+                    </div>
+                    <div class="typemaster-guidance-card">
+                        <span class="typemaster-guidance-card__title" id="guide-acc-label">Precisión en Lección:</span>
+                        <div class="typemaster-guidance-card__stat" id="learning-live-acc">100%</div>
+                    </div>
+                    <div class="typemaster-guidance-card">
+                        <span class="typemaster-guidance-card__title" id="guide-wpm-label">Velocidad Actual:</span>
+                        <div class="typemaster-guidance-card__stat" id="learning-live-wpm">0 WPM</div>
+                    </div>
+                </div>
+
+                <!-- Text Interactive Container for Learning -->
+                <div class="typemaster-screen-box typemaster-screen-box--learning" id="learning-screen-box" tabindex="0" role="region" aria-label="Área de escritura de aprendizaje">
+                    <div class="typemaster-screen-box__helper-prompt" id="learning-focus-hint">Haz clic aquí o presiona cualquier tecla para comenzar</div>
+                    <div class="typemaster-screen-text" id="learning-text-display" aria-live="polite">
+                        <!-- Caracteres inyectados en spans (acierto, error, cursor) -->
+                    </div>
+                </div>
+
+                <!-- Learning Action Controls -->
+                <div class="typemaster-panel-actions">
+                    <button type="button" class="typemaster-btn typemaster-btn--secondary" id="btn-learning-prev" disabled>
+                        <span aria-hidden="true">⬅️</span> <span id="btn-text-learning-prev">Lección Anterior</span>
+                    </button>
+                    <button type="button" class="typemaster-btn typemaster-btn--secondary" id="btn-learning-restart">
+                        <span aria-hidden="true">🔄</span> <span id="btn-text-learning-restart">Reiniciar Lección</span>
+                    </button>
+                    <button type="button" class="typemaster-btn typemaster-btn--primary" id="btn-learning-next">
+                        <span id="btn-text-learning-next">Siguiente Lección</span> <span aria-hidden="true">➡️</span>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ========================================== -->
+            <!-- MÓDULO 2: MODO NIVELES (CAMPAÑA GAMIFICADA) -->
+            <!-- ========================================== -->
+            <section class="typemaster-panel" id="panel-levels" role="tabpanel" aria-labelledby="tab-levels" hidden>
+                
+                <div class="typemaster-panel-header">
+                    <div class="typemaster-panel-header__info">
+                        <h2 class="typemaster-panel-header__title" id="levels-title">Campaña de Maestría</h2>
+                        <p class="typemaster-panel-header__desc" id="levels-desc">Supera los 15 desafíos progresivos. Cada nivel exige una velocidad mínima y una precisión estricta.</p>
+                    </div>
+
+                    <!-- Campaign Summary Badge -->
+                    <div class="typemaster-campaign-badge">
+                        <span class="typemaster-campaign-badge__icon">⭐</span>
+                        <div class="typemaster-campaign-badge__details">
+                            <span class="typemaster-campaign-badge__label" id="stars-unlocked-label">Estrellas Obtenidas:</span>
+                            <strong class="typemaster-campaign-badge__val" id="campaign-stars-count">0 / 45</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Levels Grid Matrix -->
+                <div class="typemaster-levels-grid" id="levels-grid-container" role="list" aria-label="Lista de niveles de la campaña">
+                    <!-- 15 level cards generated and rendered by JS -->
+                </div>
+
+                <!-- Active Level Challenge Arena (Visible when a level is selected) -->
+                <div class="typemaster-level-arena typemaster-card typemaster-hidden" id="level-arena">
+                    <div class="typemaster-level-arena__header">
+                        <div class="typemaster-level-arena__info">
+                            <span class="typemaster-badge typemaster-badge--primary" id="arena-level-number">Nivel 1</span>
+                            <h3 class="typemaster-level-arena__name" id="arena-level-name">Iniciación en la Fila Guía</h3>
+                        </div>
+                        <div class="typemaster-level-arena__requirements">
+                            <span class="typemaster-req-tag" id="arena-req-wpm">🎯 Mínimo: <strong>20 WPM</strong></span>
+                            <span class="typemaster-req-tag" id="arena-req-acc">🛡️ Precisión: <strong>95%</strong></span>
+                            <span class="typemaster-req-tag" id="arena-req-time">⏱️ Límite: <strong>45s</strong></span>
+                        </div>
+                        <button type="button" class="typemaster-btn-icon typemaster-btn-icon--close" id="btn-close-arena" aria-label="Cerrar nivel actual">✕</button>
+                    </div>
+
+                    <!-- Live Arena HUD -->
+                    <div class="typemaster-hud-bar">
+                        <div class="typemaster-hud-item">
+                            <span class="typemaster-hud-item__label" id="hud-timer-label">Tiempo</span>
+                            <span class="typemaster-hud-item__val typemaster-hud-item__val--timer" id="arena-timer">45s</span>
+                        </div>
+                        <div class="typemaster-hud-item">
+                            <span class="typemaster-hud-item__label">WPM</span>
+                            <span class="typemaster-hud-item__val" id="arena-wpm">0</span>
+                        </div>
+                        <div class="typemaster-hud-item">
+                            <span class="typemaster-hud-item__label" id="hud-acc-label">Precisión</span>
+                            <span class="typemaster-hud-item__val" id="arena-acc">100%</span>
+                        </div>
+                        <div class="typemaster-hud-item">
+                            <span class="typemaster-hud-item__label" id="hud-err-label">Errores</span>
+                            <span class="typemaster-hud-item__val typemaster-hud-item__val--error" id="arena-errors">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive text area for level -->
+                    <div class="typemaster-screen-box" id="arena-screen-box" tabindex="0" role="region" aria-label="Área de mecanografía del nivel">
+                        <div class="typemaster-screen-box__helper-prompt" id="arena-focus-hint">Haz clic aquí o presiona cualquier tecla para comenzar el desafío</div>
+                        <div class="typemaster-screen-text" id="arena-text-display" aria-live="polite"></div>
+                    </div>
+
+                    <!-- Level actions -->
+                    <div class="typemaster-level-arena__actions">
+                        <button type="button" class="typemaster-btn typemaster-btn--secondary" id="btn-arena-restart">
+                            <span>🔄</span> <span id="btn-text-arena-restart">Reiniciar Desafío</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ========================================== -->
+            <!-- MÓDULO 3: TEST DE VELOCIDAD (SPEED TEST)   -->
+            <!-- ========================================== -->
+            <section class="typemaster-panel" id="panel-speedtest" role="tabpanel" aria-labelledby="tab-speedtest" hidden>
+                
+                <div class="typemaster-panel-header">
+                    <div class="typemaster-panel-header__info">
+                        <h2 class="typemaster-panel-header__title" id="speedtest-title">Test de Velocidad de Mecanografía</h2>
+                        <p class="typemaster-panel-header__desc" id="speedtest-desc">Evalúa tu WPM neto, CPM y precisión con párrafos dinámicos en tiempo real.</p>
+                    </div>
+
+                    <!-- Speed Test Mode Options -->
+                    <div class="typemaster-speedtest-options">
+                        <!-- Time Limit Selectors -->
+                        <div class="typemaster-button-group" role="group" aria-label="Seleccionar duración de la prueba">
+                            <span class="typemaster-button-group__label" id="label-test-time">Tiempo:</span>
+                            <button type="button" class="typemaster-pill-btn" data-time="15">15s</button>
+                            <button type="button" class="typemaster-pill-btn typemaster-pill-btn--active" data-time="30">30s</button>
+                            <button type="button" class="typemaster-pill-btn" data-time="60">60s</button>
+                            <button type="button" class="typemaster-pill-btn" data-time="120">120s</button>
+                        </div>
+
+                        <!-- Text Complexity Toggles -->
+                        <div class="typemaster-toggles-group">
+                            <label class="typemaster-toggle">
+                                <input type="checkbox" id="toggle-punctuation" checked>
+                                <span class="typemaster-toggle__slider"></span>
+                                <span class="typemaster-toggle__label" id="toggle-punct-label">Puntuación</span>
+                            </label>
+                            <label class="typemaster-toggle">
+                                <input type="checkbox" id="toggle-numbers">
+                                <span class="typemaster-toggle__slider"></span>
+                                <span class="typemaster-toggle__label" id="toggle-num-label">Números</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Speed Test Live HUD -->
+                <div class="typemaster-hud-bar typemaster-hud-bar--speedtest">
+                    <div class="typemaster-hud-item typemaster-hud-item--highlight">
+                        <span class="typemaster-hud-item__label" id="st-hud-timer-label">Tiempo Restante</span>
+                        <span class="typemaster-hud-item__val typemaster-hud-item__val--timer" id="speedtest-timer">30</span>
+                    </div>
+                    <div class="typemaster-hud-item">
+                        <span class="typemaster-hud-item__label">WPM (Neto)</span>
+                        <span class="typemaster-hud-item__val typemaster-hud-item__val--cyan" id="speedtest-live-wpm">0</span>
+                    </div>
+                    <div class="typemaster-hud-item">
+                        <span class="typemaster-hud-item__label">CPM</span>
+                        <span class="typemaster-hud-item__val" id="speedtest-live-cpm">0</span>
+                    </div>
+                    <div class="typemaster-hud-item">
+                        <span class="typemaster-hud-item__label" id="st-hud-acc-label">Precisión</span>
+                        <span class="typemaster-hud-item__val" id="speedtest-live-acc">100%</span>
+                    </div>
+                    <div class="typemaster-hud-item">
+                        <span class="typemaster-hud-item__label" id="st-hud-err-label">Errores</span>
+                        <span class="typemaster-hud-item__val typemaster-hud-item__val--error" id="speedtest-live-errors">0</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Text Screen Box for Speed Test -->
+                <div class="typemaster-screen-box typemaster-screen-box--speedtest" id="speedtest-screen-box" tabindex="0" role="region" aria-label="Área de escritura del test de velocidad">
+                    <div class="typemaster-screen-box__helper-prompt" id="speedtest-focus-hint">Haz clic aquí o empieza a escribir para iniciar el cronómetro</div>
+                    <div class="typemaster-screen-text" id="speedtest-text-display" aria-live="polite">
+                        <!-- Caracteres del párrafo inyectados dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Speed Test Footer Actions -->
+                <div class="typemaster-panel-actions">
+                    <button type="button" class="typemaster-btn typemaster-btn--secondary" id="btn-speedtest-restart" title="Reiniciar con un nuevo texto (Atajo: Tab + Enter)">
+                        <span aria-hidden="true">🔄</span> <span id="btn-text-speedtest-restart">Nuevo Párrafo / Reiniciar</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- VISUALIZADOR DE TECLADO FÍSICO INTERACTIVO -->
+            <!-- ========================================== -->
+            <section class="typemaster-keyboard-section" aria-label="Teclado físico interactivo en pantalla">
+                
+                <div class="typemaster-keyboard-header">
+                    <!-- Visual Hands Indicator Guide -->
+                    <div class="typemaster-hands-indicator" id="hands-indicator">
+                        <div class="typemaster-hand typemaster-hand--left" id="hand-left" title="Mano Izquierda">
+                            <span class="typemaster-hand__title">Mano Izquierda</span>
+                            <div class="typemaster-hand__fingers">
+                                <span class="typemaster-finger typemaster-finger--pinky" data-finger="l-pinky" title="Meñique">M</span>
+                                <span class="typemaster-finger typemaster-finger--ring" data-finger="l-ring" title="Anular">A</span>
+                                <span class="typemaster-finger typemaster-finger--middle" data-finger="l-middle" title="Medio">C</span>
+                                <span class="typemaster-finger typemaster-finger--index" data-finger="l-index" title="Índice">I</span>
+                                <span class="typemaster-finger typemaster-finger--thumb" data-finger="thumb" title="Pulgar">P</span>
+                            </div>
+                        </div>
+                        <div class="typemaster-hand typemaster-hand--right" id="hand-right" title="Mano Derecha">
+                            <span class="typemaster-hand__title">Mano Derecha</span>
+                            <div class="typemaster-hand__fingers">
+                                <span class="typemaster-finger typemaster-finger--thumb" data-finger="thumb" title="Pulgar">P</span>
+                                <span class="typemaster-finger typemaster-finger--index" data-finger="r-index" title="Índice">I</span>
+                                <span class="typemaster-finger typemaster-finger--middle" data-finger="r-middle" title="Medio">C</span>
+                                <span class="typemaster-finger typemaster-finger--ring" data-finger="r-ring" title="Anular">A</span>
+                                <span class="typemaster-finger typemaster-finger--pinky" data-finger="r-pinky" title="Meñique">M</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keyboard Layout Indicator / Toggle helper -->
+                    <div class="typemaster-keyboard-meta">
+                        <span class="typemaster-keyboard-badge" id="current-layout-badge">Distribución: QWERTY (ES)</span>
+                    </div>
+                </div>
+
+                <!-- Teclado Virtual Dinámico Container -->
+                <div class="typemaster-virtual-keyboard" id="virtual-keyboard" role="img" aria-label="Teclado interactivo con resaltado de teclas">
+                    <!-- Generado dinámicamente según el layout QWERTY ES o US seleccionado -->
+                </div>
+
+                <!-- Teclado Color Coding Legend -->
+                <footer class="typemaster-finger-legend" aria-label="Leyenda de asignación de dedos">
+                    <div class="typemaster-legend-item">
+                        <span class="typemaster-legend-dot typemaster-legend-dot--l-pinky"></span>
+                        <span class="typemaster-legend-label">Meñique Izq.</span>
+                    </div>
+                    <div class="typemaster-legend-item">
+                        <span class="typemaster-legend-dot typemaster-legend-dot--l-ring"></span>
+                        <span class="typemaster-legend-label">Anular Izq.</span>
+                    </div>
+                    <div class="typemaster-legend-item">
+                        <span class="typemaster-legend-dot typemaster-legend-dot--l-middle"></span>
+                        <span class="typemaster-legend-label">Medio Izq.</span>
+                    </div>
+                    <div class="typemaster-legend-item">
+                        <span class="typemaster-legend-dot typemaster-legend-dot--l-index"></span>
+                        <span class="typemaster-legend-label">Índice Izq.</span>
+                    </div>
+                    <div class="typemaster-legend-item">
+                        <span class="typemaster-legend-dot typemaster-legend-dot--thumb"></span>
+                        <span class="typemaster-legend-label">Pulgares</span>
+                    </div>
+                    <div class="typemaster-legend-item">
+                        <span class="typemaster-legend-dot typemaster-legend-dot--r-index"></span>
+                        <span class="typemaster-legend-label">Índice Der.</span>
+                    </div>
+                    <div class="typemaster-legend-item">
+                        <span class="typemaster-legend-dot typemaster-legend-dot--r-middle"></span>
+                        <span class="typemaster-legend-label">Medio Der.</span>
+                    </div>
+                    <div class="typemaster-legend-item">
+                        <span class="typemaster-legend-dot typemaster-legend-dot--r-ring"></span>
+                        <span class="typemaster-legend-label">Anular Der.</span>
+                    </div>
+                    <div class="typemaster-legend-item">
+                        <span class="typemaster-legend-dot typemaster-legend-dot--r-pinky"></span>
+                        <span class="typemaster-legend-label">Meñique Der.</span>
+                    </div>
+                </footer>
+            </section>
+
+        </main>
+
+        <!-- ========================================== -->
+        <!-- 3. FOOTER GLOBAL                           -->
+        <!-- ========================================== -->
+        <footer class="typemaster-footer" role="contentinfo">
+            <div class="typemaster-footer__inner">
+                <p class="typemaster-footer__copyright">
+                    &copy; 2026 <strong>TypeMaster Pro</strong> &mdash; Plataforma de Mecanografía Táctil Interactiva y Gamificada.
+                </p>
+                <div class="typemaster-footer__shortcuts">
+                    <span class="typemaster-shortcut-badge"><kbd>Tab</kbd> + <kbd>Enter</kbd> Reiniciar</span>
+                    <span class="typemaster-shortcut-badge"><kbd>Esc</kbd> Pausar / Cerrar</span>
+                </div>
+            </div>
+        </footer>
+
+    </div> <!-- End .typemaster-root -->
+
+
+    <!-- ========================================== -->
+    <!-- 4. MODALES Y NOTIFICACIONES TOAST          -->
+    <!-- ========================================== -->
+
+    <!-- Modal 1: Resultados de Prueba / Nivel (Modal Global) -->
+    <div class="typemaster-modal-overlay typemaster-hidden" id="modal-results" role="dialog" aria-modal="true" aria-labelledby="modal-results-title">
+        <div class="typemaster-modal typemaster-modal--results">
+            <!-- Modal Header -->
+            <div class="typemaster-modal__header">
+                <div class="typemaster-modal__status-badge" id="modal-status-badge">🎉 ¡Prueba Completada!</div>
+                <h2 class="typemaster-modal__title" id="modal-results-title">Resumen de Rendimiento</h2>
+            </div>
+
+            <!-- Modal Body with Metrics Grid -->
+            <div class="typemaster-modal__body">
+                <!-- Main Highlights (Speed & Accuracy) -->
+                <div class="typemaster-results-highlights">
+                    <div class="typemaster-metric-card typemaster-metric-card--primary">
+                        <span class="typemaster-metric-card__title">Palabras por Minuto</span>
+                        <div class="typemaster-metric-card__value-wrap">
+                            <span class="typemaster-metric-card__value" id="modal-stat-wpm">0</span>
+                            <span class="typemaster-metric-card__unit">WPM</span>
+                        </div>
+                        <span class="typemaster-metric-card__note" id="modal-stat-wpm-note">Neto sin penalización</span>
+                    </div>
+                    <div class="typemaster-metric-card typemaster-metric-card--accent">
+                        <span class="typemaster-metric-card__title">Precisión Final</span>
+                        <div class="typemaster-metric-card__value-wrap">
+                            <span class="typemaster-metric-card__value" id="modal-stat-acc">100%</span>
+                        </div>
+                        <span class="typemaster-metric-card__note" id="modal-stat-acc-note">Exactitud de pulsación</span>
+                    </div>
+                </div>
+
+                <!-- Secondary Detailed Metrics -->
+                <div class="typemaster-results-details">
+                    <div class="typemaster-detail-item">
+                        <span class="typemaster-detail-item__label" id="m-lbl-cpm">Caracteres / Min (CPM):</span>
+                        <strong class="typemaster-detail-item__val" id="modal-stat-cpm">0</strong>
+                    </div>
+                    <div class="typemaster-detail-item">
+                        <span class="typemaster-detail-item__label" id="m-lbl-chars">Caracteres Correctos:</span>
+                        <strong class="typemaster-detail-item__val" id="modal-stat-chars">0 / 0</strong>
+                    </div>
+                    <div class="typemaster-detail-item">
+                        <span class="typemaster-detail-item__label" id="m-lbl-errors">Errores Totales:</span>
+                        <strong class="typemaster-detail-item__val typemaster-detail-item__val--error" id="modal-stat-errors">0</strong>
+                    </div>
+                    <div class="typemaster-detail-item">
+                        <span class="typemaster-detail-item__label" id="m-lbl-time">Tiempo Empleado:</span>
+                        <strong class="typemaster-detail-item__val" id="modal-stat-time">0s</strong>
+                    </div>
+                    <div class="typemaster-detail-item">
+                        <span class="typemaster-detail-item__label" id="m-lbl-rating">Evaluación / Rango:</span>
+                        <strong class="typemaster-detail-item__val typemaster-detail-item__val--rating" id="modal-stat-rating">⭐⭐⭐ Experto</strong>
+                    </div>
+                </div>
+
+                <!-- Level Outcome Notice (For Campaign Mode) -->
+                <div class="typemaster-level-feedback typemaster-hidden" id="modal-level-feedback">
+                    <p class="typemaster-level-feedback__msg" id="modal-level-msg">¡Nivel Superado con Éxito!</p>
+                </div>
+            </div>
+
+            <!-- Modal Footer Actions -->
+            <div class="typemaster-modal__footer">
+                <button type="button" class="typemaster-btn typemaster-btn--secondary" id="btn-modal-close">
+                    <span id="btn-text-modal-close">Cerrar</span>
+                </button>
+                <button type="button" class="typemaster-btn typemaster-btn--secondary" id="btn-modal-retry">
+                    <span>🔄</span> <span id="btn-text-modal-retry">Reintentar</span>
+                </button>
+                <button type="button" class="typemaster-btn typemaster-btn--primary typemaster-hidden" id="btn-modal-next-level">
+                    <span id="btn-text-modal-next-level">Siguiente Nivel</span> <span>➡️</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal 2: Configuración & Guía de Atajos -->
+    <div class="typemaster-modal-overlay typemaster-hidden" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+        <div class="typemaster-modal typemaster-modal--settings">
+            <div class="typemaster-modal__header">
+                <h2 class="typemaster-modal__title" id="modal-settings-title">Configuración y Atajos</h2>
+                <button type="button" class="typemaster-btn-icon typemaster-btn-icon--close" id="btn-close-settings-modal" aria-label="Cerrar ventana">✕</button>
+            </div>
+
+            <div class="typemaster-modal__body">
+                <!-- Sound Options -->
+                <section class="typemaster-settings-section">
+                    <h3 class="typemaster-settings-section__title" id="settings-audio-title">Efectos de Sonido Sintetizados</h3>
+                    <div class="typemaster-settings-row">
+                        <label for="settings-volume" class="typemaster-label" id="settings-volume-label">Volumen:</label>
+                        <input type="range" id="settings-volume" min="0" max="1" step="0.1" value="0.5" class="typemaster-range">
+                    </div>
+                </section>
+
+                <!-- Data & Storage Reset -->
+                <section class="typemaster-settings-section">
+                    <h3 class="typemaster-settings-section__title" id="settings-data-title">Datos y Progreso Guardado</h3>
+                    <p class="typemaster-settings-section__desc" id="settings-data-desc">Tu progreso en la campaña y mejores marcas se guardan localmente en tu navegador.</p>
+                    <button type="button" class="typemaster-btn typemaster-btn--danger" id="btn-reset-data">
+                        <span>🗑️</span> <span id="btn-text-reset-data">Borrar Todo el Progreso</span>
+                    </button>
+                </section>
+
+                <!-- Keyboard Shortcuts Reference -->
+                <section class="typemaster-settings-section">
+                    <h3 class="typemaster-settings-section__title" id="settings-shortcuts-title">Atajos de Teclado</h3>
+                    <ul class="typemaster-shortcuts-list">
+                        <li><kbd>Tab</kbd> + <kbd>Enter</kbd> : <span id="sc-restart">Reiniciar prueba / lección</span></li>
+                        <li><kbd>Esc</kbd> : <span id="sc-close">Cerrar modales o pausar</span></li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="typemaster-modal__footer">
+                <button type="button" class="typemaster-btn typemaster-btn--primary" id="btn-save-settings">
+                    <span id="btn-text-save-settings">Aceptar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Toast Notification Container for Gamification Achievements -->
+    <div class="typemaster-toast-container" id="toast-container" aria-live="assertive" aria-atomic="true">
+        <!-- Notificaciones flotantes insertadas dinámicamente -->
+    </div>
+
+    <!-- Application Script (Logic in Phase 3) -->
+    <script src="app.js" defer></script>
+</body>
+</html>

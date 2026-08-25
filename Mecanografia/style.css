@@ -1,0 +1,1634 @@
+/* ==========================================================================
+   TYPEMASTER PRO - DESIGN SYSTEM & COMPLETE STYLESHEET (BEM METHODOLOGY)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS CUSTOM PROPERTIES / THEME VARIABLES
+   -------------------------------------------------------------------------- */
+:root {
+    /* Color Palette: Dark Mode Neo-Brutalist / Minimalist */
+    --color-bg-main: #0F172A;           /* Slate Dark */
+    --color-bg-surface: #1E293B;        /* Slate Container */
+    --color-bg-elevated: #334155;       /* Elevated Key Neutral */
+    --color-bg-active: #475569;         /* Active Keypress */
+    --color-bg-card: rgba(30, 41, 59, 0.85);
+
+    /* Text Colors */
+    --color-text-primary: #F8FAFC;      /* Next Target / Crisp White */
+    --color-text-secondary: #94A3B8;    /* Subdued Info */
+    --color-text-muted: #64748B;        /* Inactive / Placeholder */
+    --color-text-dim: #475569;
+
+    /* Accent & State Colors */
+    --color-accent-primary: #06B6D4;    /* Electric Cyan */
+    --color-accent-primary-hover: #0891B2;
+    --color-accent-primary-glow: rgba(6, 182, 212, 0.25);
+    
+    --color-correct: #10B981;           /* Emerald Green */
+    --color-correct-bg: rgba(16, 185, 129, 0.15);
+    --color-correct-glow: rgba(16, 185, 129, 0.35);
+
+    --color-error: #EF4444;             /* Coral Red */
+    --color-error-bg: rgba(239, 68, 68, 0.22);
+    --color-error-glow: rgba(239, 68, 68, 0.4);
+
+    --color-warning: #F59E0B;           /* Amber */
+    --color-gold: #FBBF24;
+
+    /* Finger Assignment Colors (Ergonomic Map) */
+    --finger-l-pinky: #F43F5E;          /* Rose */
+    --finger-l-ring: #FB923C;           /* Orange */
+    --finger-l-middle: #FACC15;         /* Yellow */
+    --finger-l-index: #4ADE80;          /* Green */
+    --finger-thumb: #38BDF8;            /* Sky Blue */
+    --finger-r-index: #818CF8;          /* Indigo */
+    --finger-r-middle: #A855F7;         /* Purple */
+    --finger-r-ring: #EC4899;           /* Pink */
+    --finger-r-pinky: #F43F5E;          /* Rose */
+
+    /* Typography */
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Source Code Pro', monospace;
+
+    /* Borders & Shadows */
+    --border-radius-sm: 6px;
+    --border-radius-md: 10px;
+    --border-radius-lg: 16px;
+    --border-radius-xl: 24px;
+    --border-color: #334155;
+    --border-color-subtle: rgba(255, 255, 255, 0.08);
+
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+    --shadow-key: 0 4px 0 #1E293B, 0 5px 10px rgba(0, 0, 0, 0.4);
+    --shadow-key-pressed: 0 1px 0 #1E293B, 0 2px 4px rgba(0, 0, 0, 0.3);
+
+    /* Transitions */
+    --transition-fast: 0.1s ease;
+    --transition-normal: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE ELEMENTS
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body.typemaster-app {
+    background-color: var(--color-bg-main);
+    color: var(--color-text-primary);
+    font-family: var(--font-ui);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessibility: Skip Link */
+.typemaster-skip-link {
+    position: absolute;
+    top: -50px;
+    left: 20px;
+    background: var(--color-accent-primary);
+    color: var(--color-bg-main);
+    padding: 10px 16px;
+    font-weight: 700;
+    border-radius: var(--border-radius-sm);
+    z-index: 1000;
+    text-decoration: none;
+    transition: top var(--transition-normal);
+}
+.typemaster-skip-link:focus {
+    top: 20px;
+}
+
+/* Helper Utilities */
+.typemaster-hidden {
+    display: none !important;
+}
+
+/* Main Layout Root */
+.typemaster-root {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.25rem 2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   3. HEADER & GLOBAL BAR
+   -------------------------------------------------------------------------- */
+.typemaster-header {
+    margin-bottom: 1.5rem;
+    padding-top: 1.25rem;
+}
+
+.typemaster-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-color-subtle);
+    flex-wrap: wrap;
+}
+
+.typemaster-header__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    user-select: none;
+}
+
+.typemaster-header__logo-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--color-accent-primary), #3B82F6);
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-bg-main);
+    box-shadow: 0 0 20px var(--color-accent-primary-glow);
+}
+
+.typemaster-header__title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: #FFFFFF;
+}
+
+.typemaster-header__title-accent {
+    color: var(--color-accent-primary);
+    font-weight: 900;
+    margin-left: 3px;
+}
+
+.typemaster-header__tagline {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* Global Stats HUD */
+.typemaster-header__hud {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.typemaster-stat-badge {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 0.4rem 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: transform var(--transition-normal), border-color var(--transition-normal);
+}
+
+.typemaster-stat-badge:hover {
+    border-color: var(--color-accent-primary);
+    transform: translateY(-1px);
+}
+
+.typemaster-stat-badge__icon {
+    font-size: 1.15rem;
+}
+
+.typemaster-stat-badge__meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.typemaster-stat-badge__label {
+    font-size: 0.65rem;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.typemaster-stat-badge__value {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+/* Global Controls */
+.typemaster-header__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.typemaster-control-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.typemaster-control-group__label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.typemaster-select {
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: 0.45rem 0.75rem;
+    font-size: 0.825rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: all var(--transition-normal);
+}
+
+.typemaster-select:focus, .typemaster-select:hover {
+    border-color: var(--color-accent-primary);
+    box-shadow: 0 0 0 2px var(--color-accent-primary-glow);
+}
+
+.typemaster-select--large {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    min-width: 260px;
+}
+
+.typemaster-btn-icon {
+    background: var(--color-bg-surface);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.typemaster-btn-icon:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-accent-primary);
+    background: var(--color-bg-elevated);
+}
+
+.typemaster-btn-icon--close {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   4. NAVIGATION TABS
+   -------------------------------------------------------------------------- */
+.typemaster-nav {
+    margin-top: 1rem;
+}
+
+.typemaster-nav__container {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 0.35rem;
+}
+
+.typemaster-nav__list {
+    display: flex;
+    list-style: none;
+    gap: 0.35rem;
+}
+
+.typemaster-nav__item {
+    flex: 1;
+}
+
+.typemaster-nav__tab {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius-md);
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    user-select: none;
+}
+
+.typemaster-nav__tab:hover {
+    color: var(--color-text-primary);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.typemaster-nav__tab--active {
+    background: var(--color-bg-elevated);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.typemaster-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.typemaster-badge--subtle {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-text-secondary);
+}
+
+.typemaster-badge--highlight {
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--color-gold);
+}
+
+.typemaster-badge--primary {
+    background: var(--color-accent-primary-glow);
+    color: var(--color-accent-primary);
+}
+
+/* --------------------------------------------------------------------------
+   5. GENERAL PANEL & CARD CONTAINERS
+   -------------------------------------------------------------------------- */
+.typemaster-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.typemaster-panel {
+    display: none;
+    animation: panelFadeIn var(--transition-smooth);
+}
+
+.typemaster-panel--active {
+    display: block;
+}
+
+@keyframes panelFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.typemaster-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.typemaster-panel-header__title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+}
+
+.typemaster-panel-header__desc {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
+
+/* Generic Buttons */
+.typemaster-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all var(--transition-normal);
+    user-select: none;
+}
+
+.typemaster-btn--primary {
+    background: var(--color-accent-primary);
+    color: var(--color-bg-main);
+    box-shadow: 0 0 15px var(--color-accent-primary-glow);
+}
+
+.typemaster-btn--primary:hover {
+    background: var(--color-accent-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 0 20px var(--color-accent-primary-glow);
+}
+
+.typemaster-btn--secondary {
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    border-color: var(--border-color);
+}
+
+.typemaster-btn--secondary:hover:not(:disabled) {
+    background: var(--color-bg-elevated);
+    border-color: var(--color-text-secondary);
+}
+
+.typemaster-btn--danger {
+    background: var(--color-error-bg);
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+.typemaster-btn--danger:hover {
+    background: var(--color-error);
+    color: #FFFFFF;
+}
+
+.typemaster-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.typemaster-panel-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   6. MÓDULO 1: MODO APRENDIZAJE
+   -------------------------------------------------------------------------- */
+/* Progress bar */
+.typemaster-progress {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    height: 12px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+}
+
+.typemaster-progress__bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-accent-primary), #10B981);
+    border-radius: 20px;
+    transition: width var(--transition-normal);
+}
+
+.typemaster-progress__text {
+    position: absolute;
+    right: 8px;
+    top: -20px;
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    color: var(--color-text-secondary);
+}
+
+/* Guidance HUD */
+.typemaster-guidance-hud {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.typemaster-guidance-card {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.35rem;
+}
+
+.typemaster-guidance-card__title {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.typemaster-guidance-card__key {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-accent-primary);
+    background: var(--color-bg-elevated);
+    border-radius: var(--border-radius-sm);
+    padding: 0.1rem 0.8rem;
+    border: 1px solid var(--border-color);
+    min-width: 44px;
+}
+
+.typemaster-guidance-card__finger-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.typemaster-finger-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--finger-l-index);
+}
+
+.typemaster-guidance-card__stat {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   7. INTERACTIVE SCREEN TEXT DISPLAY (ALL MODES)
+   -------------------------------------------------------------------------- */
+.typemaster-screen-box {
+    background: var(--color-bg-surface);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 1.75rem 2rem;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    cursor: text;
+    user-select: none;
+    outline: none;
+    transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.typemaster-screen-box:focus,
+.typemaster-screen-box:focus-within {
+    border-color: var(--color-accent-primary);
+    box-shadow: 0 0 0 3px var(--color-accent-primary-glow);
+}
+
+.typemaster-screen-box__helper-prompt {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    pointer-events: none;
+    text-align: center;
+    opacity: 0.8;
+    transition: opacity var(--transition-fast);
+}
+
+.typemaster-screen-box:focus .typemaster-screen-box__helper-prompt,
+.typemaster-screen-box--typing .typemaster-screen-box__helper-prompt {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.typemaster-screen-text {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    line-height: 2.1;
+    letter-spacing: 0.05em;
+    word-break: break-word;
+    color: var(--color-text-muted);
+    white-space: pre-wrap;
+}
+
+/* Character States in Typing Engine */
+.typemaster-char {
+    position: relative;
+    border-radius: 2px;
+    transition: color 0.05s ease, background-color 0.05s ease;
+}
+
+.typemaster-char--pending {
+    color: var(--color-text-muted);
+}
+
+.typemaster-char--correct {
+    color: var(--color-correct);
+}
+
+.typemaster-char--incorrect {
+    color: var(--color-error);
+    background-color: var(--color-error-bg);
+    text-decoration: underline wavy var(--color-error);
+}
+
+.typemaster-char--current {
+    color: var(--color-text-primary);
+    position: relative;
+}
+
+/* Custom Smooth Cursor / Caret */
+.typemaster-char--current::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 10%;
+    height: 80%;
+    width: 3px;
+    background-color: var(--color-accent-primary);
+    border-radius: 2px;
+    animation: caretBlink 1s infinite cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    box-shadow: 0 0 8px var(--color-accent-primary);
+}
+
+@keyframes caretBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   8. MÓDULO 2: CAMPAÑA DE NIVELES GAMIFICADA
+   -------------------------------------------------------------------------- */
+.typemaster-campaign-badge {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.typemaster-campaign-badge__icon {
+    font-size: 1.5rem;
+}
+
+.typemaster-campaign-badge__details {
+    display: flex;
+    flex-direction: column;
+}
+
+.typemaster-campaign-badge__label {
+    font-size: 0.7rem;
+    color: var(--color-text-secondary);
+}
+
+.typemaster-campaign-badge__val {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    color: var(--color-gold);
+}
+
+/* Levels Matrix Grid */
+.typemaster-levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.typemaster-level-card {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    cursor: pointer;
+    position: relative;
+    transition: all var(--transition-normal);
+    user-select: none;
+}
+
+.typemaster-level-card:hover:not(.typemaster-level-card--locked) {
+    border-color: var(--color-accent-primary);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.typemaster-level-card--locked {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.typemaster-level-card--active {
+    border-color: var(--color-accent-primary);
+    background: rgba(6, 182, 212, 0.08);
+    box-shadow: 0 0 15px var(--color-accent-primary-glow);
+}
+
+.typemaster-level-card--completed {
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+.typemaster-level-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.typemaster-level-card__num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent-primary);
+}
+
+.typemaster-level-card__stars {
+    color: var(--color-gold);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+}
+
+.typemaster-level-card__name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.3;
+}
+
+.typemaster-level-card__targets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    border-top: 1px solid var(--border-color-subtle);
+    padding-top: 0.5rem;
+}
+
+.typemaster-level-card__targets span strong {
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+}
+
+/* Active Level Arena Card */
+.typemaster-level-arena {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    padding: 1.5rem;
+    margin-top: 1rem;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.typemaster-level-arena__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.typemaster-level-arena__info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.typemaster-level-arena__name {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.typemaster-level-arena__requirements {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.typemaster-req-tag {
+    background: var(--color-bg-elevated);
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+.typemaster-req-tag strong {
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+}
+
+/* HUD Metric Bars */
+.typemaster-hud-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1rem;
+    background: var(--color-bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 0.85rem 1.25rem;
+}
+
+.typemaster-hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.typemaster-hud-item__label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.typemaster-hud-item__val {
+    font-family: var(--font-mono);
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--color-text-primary);
+}
+
+.typemaster-hud-item__val--timer {
+    color: var(--color-gold);
+}
+
+.typemaster-hud-item__val--cyan {
+    color: var(--color-accent-primary);
+}
+
+.typemaster-hud-item__val--error {
+    color: var(--color-error);
+}
+
+/* --------------------------------------------------------------------------
+   9. MÓDULO 3: TEST DE VELOCIDAD
+   -------------------------------------------------------------------------- */
+.typemaster-speedtest-options {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.typemaster-button-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 0.25rem 0.5rem;
+}
+
+.typemaster-button-group__label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    padding-right: 0.25rem;
+}
+
+.typemaster-pill-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.typemaster-pill-btn:hover {
+    color: var(--color-text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.typemaster-pill-btn--active {
+    background: var(--color-accent-primary);
+    color: var(--color-bg-main);
+    box-shadow: 0 0 10px var(--color-accent-primary-glow);
+}
+
+/* Toggle Switches */
+.typemaster-toggles-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.typemaster-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.typemaster-toggle input {
+    display: none;
+}
+
+.typemaster-toggle__slider {
+    width: 36px;
+    height: 20px;
+    background: var(--color-bg-elevated);
+    border-radius: 20px;
+    position: relative;
+    transition: background-color var(--transition-normal);
+}
+
+.typemaster-toggle__slider::before {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    left: 3px;
+    top: 3px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    transition: transform var(--transition-normal);
+}
+
+.typemaster-toggle input:checked + .typemaster-toggle__slider {
+    background: var(--color-accent-primary);
+}
+
+.typemaster-toggle input:checked + .typemaster-toggle__slider::before {
+    transform: translateX(16px);
+}
+
+.typemaster-toggle__label {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.typemaster-hud-bar--speedtest {
+    margin-bottom: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. INTERACTIVE PHYSICAL KEYBOARD DISPLAY & FINGER GUIDE
+   -------------------------------------------------------------------------- */
+.typemaster-keyboard-section {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+    box-shadow: var(--shadow-md);
+}
+
+.typemaster-keyboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Visual Hands Indicator */
+.typemaster-hands-indicator {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.typemaster-hand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.typemaster-hand__title {
+    font-size: 0.7rem;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.typemaster-hand__fingers {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.typemaster-finger {
+    width: 24px;
+    height: 28px;
+    border-radius: 6px 6px 2px 2px;
+    background: var(--color-bg-elevated);
+    color: var(--color-text-secondary);
+    font-size: 0.65rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    border-bottom: 2px solid transparent;
+}
+
+/* Finger specific border & active highlights */
+.typemaster-finger--pinky { border-bottom-color: var(--finger-l-pinky); }
+.typemaster-finger--ring { border-bottom-color: var(--finger-l-ring); }
+.typemaster-finger--middle { border-bottom-color: var(--finger-l-middle); }
+.typemaster-finger--index { border-bottom-color: var(--finger-l-index); }
+.typemaster-finger--thumb { border-bottom-color: var(--finger-thumb); }
+
+.typemaster-finger--active {
+    background: var(--color-accent-primary) !important;
+    color: var(--color-bg-main) !important;
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 0 10px var(--color-accent-primary-glow);
+}
+
+.typemaster-keyboard-badge {
+    background: var(--color-bg-elevated);
+    color: var(--color-text-secondary);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Virtual Keyboard Grid */
+.typemaster-virtual-keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--color-bg-main);
+    padding: 12px;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+    user-select: none;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.typemaster-kb-row {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Individual Key Cap Styling (3D tactile appearance) */
+.typemaster-key {
+    background: var(--color-bg-elevated);
+    color: var(--color-text-primary);
+    border-radius: var(--border-radius-sm);
+    height: 46px;
+    min-width: 44px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-key);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    cursor: default;
+    transition: transform 0.05s ease, box-shadow 0.05s ease, background-color 0.08s ease;
+}
+
+.typemaster-key__sub {
+    font-size: 0.65rem;
+    color: var(--color-text-muted);
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.typemaster-key__main {
+    line-height: 1;
+}
+
+/* Key Width Modifiers */
+.typemaster-key--backspace, .typemaster-key--tab { flex: 1.6; }
+.typemaster-key--caps { flex: 1.8; font-size: 0.75rem; }
+.typemaster-key--enter { flex: 2.2; font-size: 0.8rem; }
+.typemaster-key--shift { flex: 2.4; font-size: 0.75rem; }
+.typemaster-key--space { flex: 6.5; }
+.typemaster-key--ctrl, .typemaster-key--alt, .typemaster-key--fn { flex: 1.3; font-size: 0.75rem; }
+
+/* Finger Color Dots in Keycaps */
+.typemaster-key__finger-indicator {
+    position: absolute;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+}
+
+.typemaster-key[data-finger="l-pinky"] .typemaster-key__finger-indicator { background: var(--finger-l-pinky); }
+.typemaster-key[data-finger="l-ring"] .typemaster-key__finger-indicator { background: var(--finger-l-ring); }
+.typemaster-key[data-finger="l-middle"] .typemaster-key__finger-indicator { background: var(--finger-l-middle); }
+.typemaster-key[data-finger="l-index"] .typemaster-key__finger-indicator { background: var(--finger-l-index); }
+.typemaster-key[data-finger="thumb"] .typemaster-key__finger-indicator { background: var(--finger-thumb); }
+.typemaster-key[data-finger="r-index"] .typemaster-key__finger-indicator { background: var(--finger-r-index); }
+.typemaster-key[data-finger="r-middle"] .typemaster-key__finger-indicator { background: var(--finger-r-middle); }
+.typemaster-key[data-finger="r-ring"] .typemaster-key__finger-indicator { background: var(--finger-r-ring); }
+.typemaster-key[data-finger="r-pinky"] .typemaster-key__finger-indicator { background: var(--finger-r-pinky); }
+
+/* Interactive Key Active & Target States */
+.typemaster-key--pressed {
+    transform: translateY(3px);
+    box-shadow: var(--shadow-key-pressed);
+    background: var(--color-bg-active) !important;
+    color: #FFFFFF !important;
+}
+
+.typemaster-key--target {
+    background: rgba(6, 182, 212, 0.25) !important;
+    border: 1px solid var(--color-accent-primary) !important;
+    color: var(--color-accent-primary) !important;
+    animation: keyPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes keyPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4), var(--shadow-key);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(6, 182, 212, 0), var(--shadow-key);
+    }
+}
+
+/* Finger Assignment Legend */
+.typemaster-finger-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.typemaster-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.typemaster-legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.typemaster-legend-dot--l-pinky { background: var(--finger-l-pinky); }
+.typemaster-legend-dot--l-ring { background: var(--finger-l-ring); }
+.typemaster-legend-dot--l-middle { background: var(--finger-l-middle); }
+.typemaster-legend-dot--l-index { background: var(--finger-l-index); }
+.typemaster-legend-dot--thumb { background: var(--finger-thumb); }
+.typemaster-legend-dot--r-index { background: var(--finger-r-index); }
+.typemaster-legend-dot--r-middle { background: var(--finger-r-middle); }
+.typemaster-legend-dot--r-ring { background: var(--finger-r-ring); }
+.typemaster-legend-dot--r-pinky { background: var(--finger-r-pinky); }
+
+.typemaster-legend-label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   11. FOOTER & SHORTCUTS BADGES
+   -------------------------------------------------------------------------- */
+.typemaster-footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color-subtle);
+}
+
+.typemaster-footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.typemaster-footer__copyright {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+.typemaster-footer__shortcuts {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.typemaster-shortcut-badge {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--border-radius-sm);
+}
+
+kbd {
+    background: var(--color-bg-elevated);
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   12. MODALES & RESULT OVERLAYS
+   -------------------------------------------------------------------------- */
+.typemaster-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 1rem;
+    animation: modalFadeIn var(--transition-fast);
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.typemaster-modal {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    width: 100%;
+    max-width: 580px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalScaleUp var(--transition-smooth);
+}
+
+@keyframes modalScaleUp {
+    from { transform: scale(0.94); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.typemaster-modal__header {
+    padding: 1.5rem 1.5rem 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border-color-subtle);
+    position: relative;
+}
+
+.typemaster-modal__status-badge {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--color-correct);
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+}
+
+.typemaster-modal__title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.typemaster-modal__body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Results Metric Highlights */
+.typemaster-results-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.typemaster-metric-card {
+    background: var(--color-bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.typemaster-metric-card__title {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.typemaster-metric-card__value-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+}
+
+.typemaster-metric-card__value {
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.typemaster-metric-card--primary .typemaster-metric-card__value {
+    color: var(--color-accent-primary);
+}
+
+.typemaster-metric-card--accent .typemaster-metric-card__value {
+    color: var(--color-correct);
+}
+
+.typemaster-metric-card__unit {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+}
+
+.typemaster-metric-card__note {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    margin-top: 0.25rem;
+}
+
+/* Secondary Details List */
+.typemaster-results-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    background: var(--color-bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 1rem;
+}
+
+.typemaster-detail-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+}
+
+.typemaster-detail-item__label {
+    color: var(--color-text-secondary);
+}
+
+.typemaster-detail-item__val {
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+
+.typemaster-detail-item__val--error {
+    color: var(--color-error);
+}
+
+.typemaster-detail-item__val--rating {
+    color: var(--color-gold);
+}
+
+/* Level Outcome Feedback */
+.typemaster-level-feedback {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: var(--border-radius-md);
+    padding: 0.85rem;
+    text-align: center;
+    font-weight: 700;
+    color: var(--color-correct);
+}
+
+.typemaster-level-feedback--fail {
+    background: var(--color-error-bg);
+    border-color: var(--color-error);
+    color: var(--color-error);
+}
+
+.typemaster-modal__footer {
+    padding: 1.25rem 1.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid var(--border-color-subtle);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+/* Settings Modal Specifics */
+.typemaster-modal--settings {
+    max-width: 480px;
+}
+
+.typemaster-settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    border-bottom: 1px solid var(--border-color-subtle);
+    padding-bottom: 1rem;
+}
+
+.typemaster-settings-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.typemaster-settings-section__title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.typemaster-settings-section__desc {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+.typemaster-settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.typemaster-range {
+    accent-color: var(--color-accent-primary);
+    cursor: pointer;
+}
+
+.typemaster-shortcuts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.825rem;
+    color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   13. TOAST NOTIFICATIONS (GAMIFICATION AWARDS)
+   -------------------------------------------------------------------------- */
+.typemaster-toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1001;
+    pointer-events: none;
+}
+
+.typemaster-toast {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-accent-primary);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 15px var(--color-accent-primary-glow);
+    border-radius: var(--border-radius-md);
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text-primary);
+    animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1), toastFadeOut 0.3s forwards 3.7s;
+    pointer-events: auto;
+}
+
+.typemaster-toast__icon {
+    font-size: 1.5rem;
+}
+
+.typemaster-toast__title {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.typemaster-toast__msg {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+@keyframes toastSlideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes toastFadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(10px); }
+}
+
+/* --------------------------------------------------------------------------
+   14. RESPONSIVE DESIGN (MEDIA QUERIES)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .typemaster-screen-text {
+        font-size: 1.25rem;
+        line-height: 1.8;
+    }
+    
+    .typemaster-key {
+        height: 40px;
+        min-width: 36px;
+        font-size: 0.75rem;
+    }
+
+    .typemaster-hands-indicator {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .typemaster-root {
+        padding: 0 0.75rem 1.5rem 0.75rem;
+    }
+
+    .typemaster-header__inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .typemaster-header__hud {
+        justify-content: space-between;
+    }
+
+    .typemaster-nav__list {
+        flex-direction: column;
+    }
+
+    .typemaster-results-highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .typemaster-virtual-keyboard {
+        overflow-x: auto;
+        padding: 8px;
+    }
+
+    .typemaster-key {
+        height: 34px;
+        min-width: 28px;
+        font-size: 0.65rem;
+    }
+}
